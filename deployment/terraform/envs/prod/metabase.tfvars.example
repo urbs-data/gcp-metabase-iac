@@ -1,0 +1,29 @@
+project_id  = "yourprojectid"
+region      = "us-east4"
+environment = "prod"
+client_name = "clientname"
+
+network_name = "main"
+subnet_name  = "main"
+subnet_cidr  = "10.10.0.0/24"
+
+cloudsql_instance_name    = "clientname-prod-metabase-postgres"
+cloudsql_database_version = "POSTGRES_18"
+cloudsql_edition          = "ENTERPRISE"
+cloudsql_tier             = "db-f1-micro"
+
+metabase_db_name = "metabaseappdb"
+metabase_db_user = "AdminUser"
+
+# Do not commit real passwords.
+metabase_db_password = "CHANGE_ME"
+
+authorized_db_ip = "xxx.xxx.xxx.xx/32"
+
+metabase_image         = "metabase/metabase:v0.60.7"
+metabase_min_instances = 1
+metabase_max_instances = 3
+metabase_cpu           = "2"
+metabase_memory        = "4Gi"
+metabase_port          = 3000
+metabase_vpc_egress    = "PRIVATE_RANGES_ONLY" # Optional: use "ALL_TRAFFIC" to force internet egress through VPC/NAT
